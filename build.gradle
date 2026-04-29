@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.14'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id "com.microsoft.azure.azurewebapp" version "1.1.0"
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+azurewebapp {
+    subscription = '<YOUR_SUBSCRIPTION_ID>'
+    resourceGroup = 'java-rg'
+    appName = 'java-mongo-app-unique-name'
+    pricingTier = 'B1'
+    region = 'centralindia'
+
+    runtime {
+        os = 'Linux'
+        webContainer = 'Java SE'
+        javaVersion = 'Java 21'
+    }
+}
